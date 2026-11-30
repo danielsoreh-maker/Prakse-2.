@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mans sapņu ceļojums (2026)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Galvenā navigācija">
+            <ul>
+                <li>
+                    <div class="logo">
+                        <a href="#sakums">Mans Sapņu Ceļojums</a>
+                    </div>
+                </li>
+                <li><a href="#par-celojumu">Par ceļojumu</a></li>
+                <li><a href="#galamerki">Galamērķi</a></li>
+                <li><a href="#plans">Dienu plāns</a></li>
+                <li><a href="#kalkulators">Izmaksas</a></li>
+                <li><a href="#kontakti">Kontakti</a></li>
+                <li>
+                    <button type="button" id="themeToggleBtn" class="theme-btn">Dark</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Sākuma sadaļa un ceļojuma virzienu karte -->
+        <section id="sakums" class="hero-section">
+            <div class="hero-content">
+                <h1>Mans sapņu ceļojums: No Romas līdz Tokijai</h1>
+                <p>14 dienu piedzīvojums cauri trim unikālām pasaules metropolēm – Roma, Parīze un Tokija. Vēsture, kultūra, arhitektūra un neaizmirstama gastronomija vienā maršrutā.</p>
+                <a href="#galamerki" class="btn-primary">Apskatīt galamērķus</a>
+            </div>
+            <div class="hero-image">
+                <img src="images/hero-travel.avif" alt="Ceļojuma maršruta karte un galamērķu kolāža">
+            </div>
+        </section>
+
+        <!-- 2. Ceļojuma kopējais apraksts, virzienu karte un klimats -->
+        <section id="par-celojumu" class="about-section">
+            <h2>Par ceļojumu un sagatavošanos</h2>
+            <article class="about-content">
+                <h3>Galvenie ceļojuma virzieni</h3>
+                <p>Ceļojums sākas lidojumā no Rīgas uz Romu (Itālija), tālāk turpinās ar ātrvilcienu uz Parīzi (Francija), bet noslēdzas ar tiešo lidojumu uz Tokiju (Japāna). Kopējais ceļojuma ilgums ir 14 dienas.</p>
+                
+                <!-- Iegultā vispārējā maršruta karte -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11880.492291371422!2d12.4822025!3d41.8902102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f61b6532013ad%3A0x28f1c82e908503c4!2sKolizejs!5e0!3m2!1slv!2slv!4v1735373895344!5m2!1slv!2slv" 
+                        width="100%" 
+                        height="350" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ceļojuma sākumpunkta karte">
+                    </iframe>
+                </div>
+
+                <h3>Klimats un ieteicamais apģērbs</h3>
+                <ul>
+                    <li><strong>Roma (Itālija):</strong> Silts un saulains (+24°C). Līdzi jāņem viegls kokvilnas apģērbs, saulesbrilles, cepure un ērti apavi garām pastaigām pa bruģi.</li>
+                    <li><strong>Parīze (Francija):</strong> Mērens klimats (+19°C), iespējams neliels lietus. Noderēs viegla virsjaka vai lietusmētelis, džinsi un slāņojams apģērbs.</li>
+                    <li><strong>Tokija (Japāna):</strong> Mitrs un silts (+22°C). Nepieciešami elpojoši apģērbi, kompakts lietussargs un viegli novelkami apavi tempļu apmeklējumiem.</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- 3. Vismaz trīs galamērķi ar aprakstiem, faktiem un kartēm -->
+       <section id="galamerki" class="gallery-section">
+            <h2>Ceļojuma galamērķi</h2>
+            <div class="gallery-grid">
+                
+                <!-- 1. Galamērķis: ROMA -->
+                <article class="gallery-item">
+                    <div class="mini-carousel">
+                        <img src="images/roma.webp" alt="Kolizejs Romā" class="carousel-img active">
+                        <img src="images/roma2.webp" alt="Trevi strūklaka Romā" class="carousel-img">
+                        <img src="images/roma3.webp" alt="Vatikāns Romā" class="carousel-img">
+                        
+                        <button type="button" class="carousel-arrow prev-slide" aria-label="Iepriekšējais attēls">&#10094;</button>
+                        <button type="button" class="carousel-arrow next-slide" aria-label="Nākamais attēls">&#10095;</button>
+                    </div>
+
+                    <h3>1. Roma, Itālija (4 dienas)</h3>
+                    <p>Mūžīgā pilsēta, kurā antīkā vēsture satiekas ar izcilu itāļu virtuvi. Apskates objekti: Kolizejs, Romas forums, Panteons un Vatikāns.</p>
+                    <p><strong>Interesants fakts:</strong> Katru dienu Trevi strūklakā tūristi iemet aptuveni 3000 eiro monētās, kas tiek ziedotas labdarībai.</p>
+                    <div class="mini-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.122888502239!2d12.489655974892305!3d41.89021416465738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f61b6532013ad%3A0x28f1c82e908503c4!2sKolizejs!5e0!3m2!1slv!2slv!4v1735373895344!5m2!1slv!2slv" width="100%" height="200" style="border:0;" loading="lazy" title="Romas apskates vietu karte"></iframe>
+                    </div>
+                </article>
+
+                <!-- 2. Galamērķis: PARĪZE -->
+                <article class="gallery-item">
+                    <div class="mini-carousel">
+                        <img src="images/parize1.webp" alt="Eifeļa tornis Parīzē" class="carousel-img active">
+                        <img src="images/parize2.webp" alt="Luvras muzejs Parīzē" class="carousel-img">
+                        <img src="images/parize3.webp" alt="Sēnas upe Parīzē" class="carousel-img">
+
+                        <button type="button" class="carousel-arrow prev-slide" aria-label="Iepriekšējais attēls">&#10094;</button>
+                        <button type="button" class="carousel-arrow next-slide" aria-label="Nākamais attēls">&#10095;</button>
+                    </div>
+
+                    <h3>2. Parīze, Francija (4 dienas)</h3>
+                    <p>Mākslas, modes un romantikas galvaspilsēta. Programmā iekļauts Eifeļa tornis, Luvras muzejs, Monmartras kvartāls un izbrauciens pa Sēnas upi.</p>
+                    <p><strong>Interesants fakts:</strong> Eifeļa tornis vasarā siltuma ietekmē metāla izplešanās dēļ kļūst par aptuveni 15 centimetriem garāks.</p>
+                    <div class="mini-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.2922926156743895!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sEife%C4%BCa%20tornis!5e0!3m2!1slv!2slv!4v1735374000000!5m2!1slv!2slv" width="100%" height="200" style="border:0;" loading="lazy" title="Parīzes apskates vietu karte"></iframe>
+                    </div>
+                </article>
+
+                <article class="gallery-item">
+                    <div class="mini-carousel">
+                        <img src="images/tokija1.webp" alt="Tokijas pilsētas panorāma" class="carousel-img active">
+                        <img src="images/tokija2.webp" alt="Senso-ji templis Tokijā" class="carousel-img">
+                        <img src="images/tokija3.webp" alt="Šibujas krustojums naktī" class="carousel-img">
+
+                        <button type="button" class="carousel-arrow prev-slide" aria-label="Iepriekšējais attēls">&#10094;</button>
+                        <button type="button" class="carousel-arrow next-slide" aria-label="Nākamais attēls">&#10095;</button>
+                    </div>
+
+                    <h3>3. Tokija, Japāna (6 dienas)</h3>
+                    <p>Nākotnes tehnoloģiju un seno tradīciju kontrasts. Maršrutā ietilpst Šibujas krustojums, Senso-ji templis, Akihabaras rajons un skatu tornis Tokyo Skytree.</p>
+                    <p><strong>Interesants fakts:</strong> Tokijas metropoles reģions ir apdzīvotākā pilsētu aglomerācija pasaulē ar vairāk nekā 37 miljoniem iedzīvotāju.</p>
+                    <div class="mini-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8280303808788!2d139.76493611525882!3d35.68123618019432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed38!2sTokyo%20Station!5e0!3m2!1slv!2slv!4v1735374100000!5m2!1slv!2slv" width="100%" height="200" style="border:0;" loading="lazy" title="Tokijas apskates vietu karte"></iframe>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="plans" class="about-section">
+            <h2>Detalizēts ceļojuma plāns pa dienām</h2>
+            <div class="table-responsive">
+                <table class="travel-table">
+                    <thead>
+                        <tr>
+                            <th>Dienas</th>
+                            <th>Galamērķis</th>
+                            <th>Plānotās aktivitātes un apskates vietas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.–4. diena</td>
+                            <td>Roma, Itālija</td>
+                            <td>Ielidošana, Kolizejs, Romas forums, Panteons, Trevi strūklaka, Vatikāna muzeji un Siksta kapela.</td>
+                        </tr>
+                        <tr>
+                            <td>5.–8. diena</td>
+                            <td>Parīze, Francija</td>
+                            <td>Pārbrauciens uz Parīzi, Eifeļa tornis, Luvras muzejs, pastaiga gar Sēnu, Monmartra un Triumfa arka.</td>
+                        </tr>
+                        <tr>
+                            <td>9.–14. diena</td>
+                            <td>Tokija, Japāna</td>
+                            <td>Lidojums uz Tokiju, Šibuja, Senso-ji templis Asakusā, Akihabara, Tokyo Skytree un atgriešanās Rīgā.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <br></br>
+        <section id="kalkulators" class="about-section">
+    <h2>Sapņu ceļojuma izmaksu aprēķins</h2>
+    <div class="calculator-container about-content">
+        <p>Sakomplektē savu ideālo maršrutu (Roma – Parīze – Tokija) un aprēķini kopējo budžetu:</p>
+
+        <div class="calc-grid">
+            <div class="calc-group">
+                <label for="flightClass">Lidojuma klase (Rīga–Roma–Parīze–Tokija–Rīga):</label>
+                <select id="flightClass" class="calc-input">
+                    <option value="950">Economy Class – 950 € / pers.</option>
+                    <option value="1650">Premium Economy – 1650 € / pers.</option>
+                    <option value="3200">Business Class – 3200 € / pers.</option>
+                    <option value="5400">First Class (VIP) – 5400 € / pers.</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label for="hotelTier">Viesnīcas līmenis (cena par 1 nakti):</label>
+                <select id="hotelTier" class="calc-input">
+                    <option value="85">3★ Pilsētas centrs (Budžeta) – 85 € / nakts</option>
+                    <option value="145" selected>4★ Boutique viesnīcas (Standarta) – 145 € / nakts</option>
+                    <option value="310">5★ Luksusa apartamenti (VIP) – 310 € / nakts</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label for="travelersCount">Ceļotāju skaits:</label>
+                <input type="number" id="travelersCount" class="calc-input" value="1" min="1" max="10">
+            </div>
+        </div>
+        <div class="calc-extras">
+            <h4>Papildu pakalpojumi (vienreizēja maksa par personu):</h4>
+            
+            <label class="calc-option">
+                <input type="checkbox" class="calc-extra" value="140" checked> 
+                Sabiedriskā transporta kartes (Roma Pass, Navigo, Suica) (+140 €)
+            </label>
+            
+            <label class="calc-option">
+                <input type="checkbox" class="calc-extra" value="150" checked> 
+                Biļetes apskates objektos (Kolizejs, Luvra, Skytree) (+150 €)
+            </label>
+            
+            <label class="calc-option">
+                <input type="checkbox" class="calc-extra" value="280"> 
+                Privāts transfērs no/uz lidostām visās pilsētās (+280 €)
+            </label>
+
+            <label class="calc-option">
+                <input type="checkbox" class="calc-extra" value="350"> 
+                Privāts gids un VIP ekskursijas bez rindām (+350 €)
+            </label>
+        </div>
+
+        <div class="calc-result">
+            <p class="calc-breakdown" id="priceBreakdown">1 persona · 13 naktis</p>
+            <h3>Kopējās plānotās izmaksas: <span id="totalPrice">3125</span> €</h3>
+        </div>
+    </div>
+</section>
+    <br></br>
+    <footer id="kontakti" class="site-footer">
+        <p><strong>Autors:</strong> Daniels Orehovs</p>
+        <p>&copy; 2026 Mans sapņu ceļojums. Visas tiesības aizsargātas.</p>
+        <p>Attēlu un karšu avoti: Google Maps, Unsplash / Pexels / Magnific (brīvpieejas attēli).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
