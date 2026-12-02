@@ -1,207 +1,210 @@
-    // 1. dark mode
+// 1. dark mode
 document.addEventListener('DOMContentLoaded', () => {
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const htmlElement = document.documentElement;
+	const themeToggleBtn = document.getElementById('themeToggleBtn');
+	const htmlElement = document.documentElement;
 
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        htmlElement.setAttribute('data-theme', savedTheme);
-        updateButtonIcon(savedTheme);
-    }
+	const savedTheme = localStorage.getItem('theme');
+	if (savedTheme) {
+		htmlElement.setAttribute('data-theme', savedTheme);
+		updateButtonIcon(savedTheme);
+	}
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            let currentTheme = htmlElement.getAttribute('data-theme');
-            
-            if (currentTheme === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                updateButtonIcon('light');
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                updateButtonIcon('dark');
-            }
-        });
-    }
+	if (themeToggleBtn) {
+		themeToggleBtn.addEventListener('click', () => {
+			let currentTheme = htmlElement.getAttribute('data-theme');
 
-    function updateButtonIcon(theme) {
-        if (themeToggleBtn) {
-            themeToggleBtn.textContent = theme === 'dark' ? 'Light' : 'Dark';
-        }
-    }
+			if (currentTheme === 'dark') {
+				htmlElement.removeAttribute('data-theme');
+				localStorage.setItem('theme', 'light');
+				updateButtonIcon('light');
+			} else {
+				htmlElement.setAttribute('data-theme', 'dark');
+				localStorage.setItem('theme', 'dark');
+				updateButtonIcon('dark');
+			}
+		});
+	}
+
+	function updateButtonIcon(theme) {
+		if (themeToggleBtn) {
+			themeToggleBtn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+		}
+	}
 });
-    // 2. Karuselis
-    const carousels = document.querySelectorAll('.mini-carousel');
+// 2. Karuselis
+const carousels = document.querySelectorAll('.mini-carousel');
 
-    carousels.forEach((carousel) => {
-        const images = carousel.querySelectorAll('.carousel-img');
-        const prevBtn = carousel.querySelector('.prev-slide');
-        const nextBtn = carousel.querySelector('.next-slide');
-        let currentIndex = 0;
+carousels.forEach((carousel) => {
+	const images = carousel.querySelectorAll('.carousel-img');
+	const prevBtn = carousel.querySelector('.prev-slide');
+	const nextBtn = carousel.querySelector('.next-slide');
+	let currentIndex = 0;
 
-        const dotsContainer = document.createElement('div');
-        dotsContainer.classList.add('carousel-dots');
-        const dots = [];
+	const dotsContainer = document.createElement('div');
+	dotsContainer.classList.add('carousel-dots');
+	const dots = [];
 
-        images.forEach((_, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.classList.add('carousel-dot');
-            if (i === 0) dot.classList.add('active');
-            dot.setAttribute('aria-label', `Attēls ${i + 1}`);
-            
-            dot.addEventListener('click', () => {
-                currentIndex = i;
-                updateCarousel(currentIndex);
-            });
+	images.forEach((_, i) => {
+		const dot = document.createElement('button');
+		dot.type = 'button';
+		dot.classList.add('carousel-dot');
+		if (i === 0) dot.classList.add('active');
+		dot.setAttribute('aria-label', `Attēls ${i + 1}`);
 
-            dotsContainer.appendChild(dot);
-            dots.push(dot);
-        });
+		dot.addEventListener('click', () => {
+			currentIndex = i;
+			updateCarousel(currentIndex);
+		});
 
-        carousel.appendChild(dotsContainer);
+		dotsContainer.appendChild(dot);
+		dots.push(dot);
+	});
 
-        function updateCarousel(index) {
-            images.forEach((img, i) => {
-                img.classList.toggle('active', i === index);
-            });
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
-        }
+	carousel.appendChild(dotsContainer);
 
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + images.length) % images.length;
-                updateCarousel(currentIndex);
-            });
-        }
+	function updateCarousel(index) {
+		images.forEach((img, i) => {
+			img.classList.toggle('active', i === index);
+		});
+		dots.forEach((dot, i) => {
+			dot.classList.toggle('active', i === index);
+		});
+	}
 
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % images.length;
-                updateCarousel(currentIndex);
-            });
-        }
-    });
-    // 3. Celojuma konfigurators
-    const flightSelect = document.getElementById('flightClass');
-    const hotelSelect = document.getElementById('hotelTier');
-    const travelersInput = document.getElementById('travelersCount');
-    const extraCheckboxes = document.querySelectorAll('.calc-extra');
-    const totalPriceEl = document.getElementById('totalPrice');
-    const breakdownEl = document.getElementById('priceBreakdown');
+	if (prevBtn) {
+		prevBtn.addEventListener('click', () => {
+			currentIndex = (currentIndex - 1 + images.length) % images.length;
+			updateCarousel(currentIndex);
+		});
+	}
 
-    function updateTripCalculator() {
-        if (!flightSelect || !hotelSelect) return;
+	if (nextBtn) {
+		nextBtn.addEventListener('click', () => {
+			currentIndex = (currentIndex + 1) % images.length;
+			updateCarousel(currentIndex);
+		});
+	}
+});
+// 3. Celojuma konfigurators
+const flightSelect = document.getElementById('flightClass');
+const hotelSelect = document.getElementById('hotelTier');
+const travelersInput = document.getElementById('travelersCount');
+const extraCheckboxes = document.querySelectorAll('.calc-extra');
+const totalPriceEl = document.getElementById('totalPrice');
+const breakdownEl = document.getElementById('priceBreakdown');
 
-        const flightPrice = Number(flightSelect.value);
-        const hotelPerNight = Number(hotelSelect.value);
-        const travelers = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
-        const nights =  13;
+function updateTripCalculator() {
+	if (!flightSelect || !hotelSelect) return;
 
-        let extrasPerPerson = 0;
-        extraCheckboxes.forEach((box) => {
-            if (box.checked) {
-                extrasPerPerson += Number(box.value);
-            }
-        });
+	const flightPrice = Number(flightSelect.value);
+	const hotelPerNight = Number(hotelSelect.value);
+	const travelers = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
+	const nights = 13;
 
-        const total = (flightPrice + extrasPerPerson) * travelers + (hotelPerNight * nights * travelers);
+	let extrasPerPerson = 0;
+	extraCheckboxes.forEach((box) => {
+		if (box.checked) {
+			extrasPerPerson += Number(box.value);
+		}
+	});
 
-        totalPriceEl.textContent = total.toLocaleString('lv-LV');
-        breakdownEl.textContent = `${travelers} ${travelers === 1 ? 'persona' : 'personas'} · ${nights} naktis`;
-    }
+	const total = (flightPrice + extrasPerPerson) * travelers + (hotelPerNight * nights * travelers);
 
-    [flightSelect, hotelSelect, travelersInput].forEach((el) => {
-        if (el) el.addEventListener('input', updateTripCalculator);
-    });
+	totalPriceEl.textContent = total.toLocaleString('lv-LV');
+	breakdownEl.textContent = `${travelers} ${travelers === 1 ? 'persona' : 'personas'} · ${nights} naktis`;
+}
 
-    extraCheckboxes.forEach((box) => {
-        box.addEventListener('change', updateTripCalculator);
-    });
-    
-    if (travelersInput) {
-        travelersInput.addEventListener('change', () => {
-            travelersInput.value = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
-        });
-    }
+[flightSelect, hotelSelect, travelersInput].forEach((el) => {
+	if (el) el.addEventListener('input', updateTripCalculator);
+});
 
-    updateTripCalculator();
-    // 4. Formas validation
-    const contactForm = document.getElementById('contactForm');
+extraCheckboxes.forEach((box) => {
+	box.addEventListener('change', updateTripCalculator);
+});
 
-    if (contactForm) {
-        const firstName = document.getElementById('firstName');
-        const lastName = document.getElementById('lastName');
-        const email = document.getElementById('email');
-        const phone = document.getElementById('phone');
-        const comment = document.getElementById('comment');
-        const successBanner = document.getElementById('formSuccess');
+if (travelersInput) {
+	travelersInput.addEventListener('change', () => {
+		travelersInput.value = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
+	});
+}
 
-        function setError(input, errorId, message) {
-            const errorEl = document.getElementById(errorId);
-            if (message) {
-                input.classList.add('invalid');
-                errorEl.textContent = message;
-            } else {
-                input.classList.remove('invalid');
-                errorEl.textContent = '';
-            }
-        }
+updateTripCalculator();
+// 4. Formas validation
+const contactForm = document.getElementById('contactForm');
 
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            let isValid = true;
-            successBanner.style.display = 'none';
+if (contactForm) {
+	const firstName = document.getElementById('firstName');
+	const lastName = document.getElementById('lastName');
+	const email = document.getElementById('email');
+	const phone = document.getElementById('phone');
+	const comment = document.getElementById('comment');
+	const successBanner = document.getElementById('formSuccess');
 
-            // 1. Vārds (vismaz 2 burti, tikai burti un defise)
-            const nameRegex = /^[a-zA-ZāčēģīķļņšūžĀČĒĢĪĶĻŅŠŪŽ\s-]{2,}$/;
-            if (!nameRegex.test(firstName.value.trim())) {
-                setError(firstName, 'firstNameError', 'Ievadi derīgu vārdu (vismaz 2 burti).');
-                isValid = false;
-            } else {
-                setError(firstName, 'firstNameError', '');
-            }
+	function setError(input, errorId, message) {
+		const errorEl = document.getElementById(errorId);
+		if (message) {
+			input.classList.add('invalid');
+			errorEl.textContent = message;
+		} else {
+			input.classList.remove('invalid');
+			errorEl.textContent = '';
+		}
+	}
 
-            // 2. Uzvārds
-            if (!nameRegex.test(lastName.value.trim())) {
-                setError(lastName, 'lastNameError', 'Ievadi derīgu uzvārdu (vismaz 2 burti).');
-                isValid = false;
-            } else {
-                setError(lastName, 'lastNameError', '');
-            }
+	contactForm.addEventListener('submit', (e) => {
+		e.preventDefault();
+		let isValid = true;
+		successBanner.style.display = 'none';
 
-            // 3. E-pasts
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email.value.trim())) {
-                setError(email, 'emailError', 'Ievadi korektu e-pasta adresi.');
-                isValid = false;
-            } else {
-                setError(email, 'emailError', '');
-            }
+		// 1. Vārds (vismaz 2 burti, tikai burti un defise)
+		const nameRegex = /^[a-zA-ZāčēģīķļņšūžĀČĒĢĪĶĻŅŠŪŽ\s-]{2,}$/;
+		if (!nameRegex.test(firstName.value.trim())) {
+			setError(firstName, 'firstNameError', 'Ievadi derīgu vārdu (vismaz 2 burti).');
+			isValid = false;
+		} else {
+			setError(firstName, 'firstNameError', '');
+		}
 
-            // 4. Telefona numurs (atļauj +, atstarpes un 8 līdz 15 ciparus)
-            const phoneDigits = phone.value.replace(/[\s+-]/g, '');
-            if (!/^\d{8,15}$/.test(phoneDigits)) {
-                setError(phone, 'phoneError', 'Ievadi derīgu telefona numuru (8–15 cipari).');
-                isValid = false;
-            } else {
-                setError(phone, 'phoneError', '');
-            }
+		// 2. Uzvārds
+		if (!nameRegex.test(lastName.value.trim())) {
+			setError(lastName, 'lastNameError', 'Ievadi derīgu uzvārdu (vismaz 2 burti).');
+			isValid = false;
+		} else {
+			setError(lastName, 'lastNameError', '');
+		}
 
-            // 5. Komentārs (vismaz 10 simboli)
-            if (comment.value.trim().length < 10) {
-                setError(comment, 'commentError', 'Komentāram jābūt vismaz 10 simbolus garam.');
-                isValid = false;
-            } else {
-                setError(comment, 'commentError', '');
-            }
+		// 3. E-pasts
+		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		if (!emailRegex.test(email.value.trim())) {
+			setError(email, 'emailError', 'Ievadi korektu e-pasta adresi.');
+			isValid = false;
+		} else {
+			setError(email, 'emailError', '');
+		}
 
-            if (isValid) {
+		// 4. Telefona numurs (atļauj +, atstarpes un 8 līdz 15 ciparus)
+		const phoneDigits = phone.value.replace(/[\s+-]/g, '');
+		if (!/^\d{8,15}$/.test(phoneDigits)) {
+			setError(phone, 'phoneError', 'Ievadi derīgu telefona numuru (8–15 cipari).');
+			isValid = false;
+		} else {
+			setError(phone, 'phoneError', '');
+		}
+
+		// 5. Komentārs (vismaz 10 simboli)
+		if (comment.value.trim().length < 10) {
+			setError(comment, 'commentError', 'Komentāram jābūt vismaz 10 simbolus garam.');
+			isValid = false;
+		} else {
+			setError(comment, 'commentError', '');
+		}
+
+		if (isValid) {
+			const userName = firstName.value.trim();
+                document.getElementById('userNameDisplay').textContent = userName;
+
                 successBanner.style.display = 'block';
                 contactForm.reset();
-            }
-        });
-    }
+		}
+	});
+}
