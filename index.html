@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mans sapņu ceļojums (2026)</title>
+    <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+</script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,13 +19,13 @@
                 <li>
                     <div class="logo">
                         <a href="#sakums">Mans Sapņu Ceļojums</a>
-                    </div>
+                    </div>  
                 </li>
                 <li><a href="#par-celojumu">Par ceļojumu</a></li>
                 <li><a href="#galamerki">Galamērķi</a></li>
                 <li><a href="#plans">Dienu plāns</a></li>
                 <li><a href="#kalkulators">Izmaksas</a></li>
-                <li><a href="#kontakti">Kontakti</a></li>
+                <li><a href="sazina.html">Sazinies ar mums</a></li>
                 <li>
                     <button type="button" id="themeToggleBtn" class="theme-btn">Dark</button>
                 </li>
@@ -191,7 +197,7 @@
             </div>
             <div class="calc-group">
                 <label for="travelersCount">Ceļotāju skaits:</label>
-                <input type="number" id="travelersCount" class="calc-input" value="1" min="1" max="10">
+                <input type="number" id="travelersCount" class="calc-input" value="1" min="1" max="25" step="1">
             </div>
         </div>
         <div class="calc-extras">
@@ -224,8 +230,9 @@
         </div>
     </div>
 </section>
-    <br></br>
-    <footer id="kontakti" class="site-footer">
+</main>
+    <br>
+    <footer class="site-footer">
         <p><strong>Autors:</strong> Daniels Orehovs</p>
         <p>&copy; 2026 Mans sapņu ceļojums. Visas tiesības aizsargātas.</p>
         <p>Attēlu un karšu avoti: Google Maps, Unsplash / Pexels / Magnific (brīvpieejas attēli).</p>

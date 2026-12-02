@@ -98,8 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const flightPrice = Number(flightSelect.value);
         const hotelPerNight = Number(hotelSelect.value);
-        const travelers = Math.max(1, Number(travelersInput.value) || 1);
-        const nights =  14;
+        const travelers = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
+        const nights =  13;
 
         let extrasPerPerson = 0;
         extraCheckboxes.forEach((box) => {
@@ -121,5 +121,87 @@ document.addEventListener('DOMContentLoaded', () => {
     extraCheckboxes.forEach((box) => {
         box.addEventListener('change', updateTripCalculator);
     });
+    
+    if (travelersInput) {
+        travelersInput.addEventListener('change', () => {
+            travelersInput.value = Math.min(25, Math.max(1, Math.ceil(Number(travelersInput.value)) || 1));
+        });
+    }
 
     updateTripCalculator();
+    // 4. Formas validation
+    const contactForm = document.getElementById('contactForm');
+
+    if (contactForm) {
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const comment = document.getElementById('comment');
+        const successBanner = document.getElementById('formSuccess');
+
+        function setError(input, errorId, message) {
+            const errorEl = document.getElementById(errorId);
+            if (message) {
+                input.classList.add('invalid');
+                errorEl.textContent = message;
+            } else {
+                input.classList.remove('invalid');
+                errorEl.textContent = '';
+            }
+        }
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            successBanner.style.display = 'none';
+
+            // 1. Vārds (vismaz 2 burti, tikai burti un defise)
+            const nameRegex = /^[a-zA-ZāčēģīķļņšūžĀČĒĢĪĶĻŅŠŪŽ\s-]{2,}$/;
+            if (!nameRegex.test(firstName.value.trim())) {
+                setError(firstName, 'firstNameError', 'Ievadi derīgu vārdu (vismaz 2 burti).');
+                isValid = false;
+            } else {
+                setError(firstName, 'firstNameError', '');
+            }
+
+            // 2. Uzvārds
+            if (!nameRegex.test(lastName.value.trim())) {
+                setError(lastName, 'lastNameError', 'Ievadi derīgu uzvārdu (vismaz 2 burti).');
+                isValid = false;
+            } else {
+                setError(lastName, 'lastNameError', '');
+            }
+
+            // 3. E-pasts
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                setError(email, 'emailError', 'Ievadi korektu e-pasta adresi.');
+                isValid = false;
+            } else {
+                setError(email, 'emailError', '');
+            }
+
+            // 4. Telefona numurs (atļauj +, atstarpes un 8 līdz 15 ciparus)
+            const phoneDigits = phone.value.replace(/[\s+-]/g, '');
+            if (!/^\d{8,15}$/.test(phoneDigits)) {
+                setError(phone, 'phoneError', 'Ievadi derīgu telefona numuru (8–15 cipari).');
+                isValid = false;
+            } else {
+                setError(phone, 'phoneError', '');
+            }
+
+            // 5. Komentārs (vismaz 10 simboli)
+            if (comment.value.trim().length < 10) {
+                setError(comment, 'commentError', 'Komentāram jābūt vismaz 10 simbolus garam.');
+                isValid = false;
+            } else {
+                setError(comment, 'commentError', '');
+            }
+
+            if (isValid) {
+                successBanner.style.display = 'block';
+                contactForm.reset();
+            }
+        });
+    }

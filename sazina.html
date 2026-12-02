@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mans sapņu ceļojums (2026)</title>
+    <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Galvenā navigācija">
+            <ul>
+                <li>
+                    <div class="logo">
+                        <a href="index.html#sakums">Mans Sapņu Ceļojums</a>
+                    </div>
+                </li>
+                <li><a href="index.html#par-celojumu">Par ceļojumu</a></li>
+                <li><a href="index.html#galamerki">Galamērķi</a></li>
+                <li><a href="index.html#plans">Dienu plāns</a></li>
+                <li><a href="index.html#kalkulators">Izmaksas</a></li>
+                <li><a href="sazina.html#sazinies">Sazinies ar mums</a></li>
+                <li>
+                    <button type="button" id="themeToggleBtn" class="theme-btn">Dark</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+    <section id="sazinies" class="about-section">
+        <h2>Sazinies ar mums</h2>
+        <div class="about-content">
+            <p>Ir jautājumi par maršrutu vai vēlies individuālu piedāvājumu? Aizpildi formu, un mēs sazināsimies!</p>
+
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-row">
+                    <div class="calc-group">
+                        <label for="firstName">Vārds *</label>
+                        <input type="text" id="firstName" class="calc-input" placeholder="Piem., Jānis">
+                        <span class="error-msg" id="firstNameError"></span>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="lastName">Uzvārds *</label>
+                        <input type="text" id="lastName" class="calc-input" placeholder="Piem., Bērziņš">
+                        <span class="error-msg" id="lastNameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="calc-group">
+                        <label for="email">E-pasts *</label>
+                        <input type="email" id="email" class="calc-input" placeholder="janis@piemers.lv">
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+
+                    <div class="calc-group">
+                        <label for="phone">Telefona numurs *</label>
+                        <input type="tel" id="phone" class="calc-input" placeholder="+371 20000000">
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label for="comment">Tavs jautājums vai komentārs *</label>
+                    <textarea id="comment" class="calc-input" rows="4" placeholder="Ieraksti savu ziņu šeit..."></textarea>
+                    <span class="error-msg" id="commentError"></span>
+                </div>
+
+                <button type="submit" class="btn-primary submit-btn">Nosūtīt ziņu</button>
+
+                <div id="formSuccess" class="success-banner" style="display: none;">
+                    Paldies! Tava ziņa ir pieņemta. Atbilde tiks sniegta 24-48h laikā 
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+    <footer class="site-footer">
+        <p><strong>Autors:</strong> Daniels Orehovs</p>
+        <p>&copy; 2026 Mans sapņu ceļojums. Visas tiesības aizsargātas.</p>
+        <p>Attēlu un karšu avoti: Google Maps, Unsplash / Pexels / Magnific (brīvpieejas attēli).</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
